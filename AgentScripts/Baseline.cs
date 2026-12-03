@@ -175,7 +175,13 @@ public static class Baseline
             inputModule = eventSystem.gameObject.AddComponent<InputSystemUIInputModule>();
         inputModule.AssignDefaultActions();
 
-        var scenePath = AssetDatabase.GetAssetPath(scene);
+        var gameCanvas = GameObject.Find("GameCanvas");
+        if (gameCanvas == null)
+            throw new InvalidOperationException("The scene has no GameCanvas.");
+        if (gameCanvas.GetComponent<ShapeVoyage.ShapeVoyageGame>() == null)
+            Undo.AddComponent<ShapeVoyage.ShapeVoyageGame>(gameCanvas);
+
+        var scenePath = scene.path;
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(scenePath, true) };
         EditorUtility.SetDirty(profile);
         AssetDatabase.SaveAssets();

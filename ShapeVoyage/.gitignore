@@ -32,3 +32,5 @@
 *.zip
 sysinfo.txt
 .DS_Store
+/Assets/TextMesh Pro/Examples & Extras/
+/Assets/TextMesh Pro/Examples & Extras.meta
